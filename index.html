@@ -190,6 +190,22 @@
         .reveal-delay-1 { transition-delay: 0.1s; }
         .reveal-delay-2 { transition-delay: 0.2s; }
         .reveal-delay-3 { transition-delay: 0.3s; }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 991px) {
+            .section { padding: 60px 0; }
+            .hero { padding-top: 100px; padding-bottom: 40px; min-height: auto; }
+            .profile-wrapper { width: 280px; height: 280px; margin-top: 30px; }
+            .cursor-glow { display: none !important; }
+            .navbar-collapse { background: var(--nav-bg); padding: 15px; border-radius: 15px; margin-top: 15px; border: 1px solid var(--card-border); }
+        }
+        @media (max-width: 576px) {
+            .hero-desc { font-size: 1rem; }
+            .btn-custom, .btn-outline-custom { padding: 10px 20px; font-size: 0.9rem; }
+            .stat-card h3 { font-size: 2rem; }
+            .project-img { height: 180px; }
+            .contact-icon { width: 40px; height: 40px; font-size: 1rem; margin-right: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -713,6 +729,17 @@
                 link.classList.remove('active');
                 if (link.getAttribute('href') === `#${current}`) {
                     link.classList.add('active');
+                }
+            });
+        });
+
+        // Close navbar on mobile when a link is clicked
+        const navbCollapse = document.getElementById('navbarNav');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992 && navbCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbCollapse) || new bootstrap.Collapse(navbCollapse, {toggle: false});
+                    bsCollapse.hide();
                 }
             });
         });
